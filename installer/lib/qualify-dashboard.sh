@@ -308,9 +308,9 @@ qualify_apis() {
     check_json_endpoint \
         "/api/version" \
         '.ok == true
-         and .dashboardVersion == "1.3.0"
+         and .dashboardVersion == "1.3.1"
          and .ticker == "NVU"' \
-        "version API reports 1.3.0"
+        "version API reports 1.3.1"
 
     check_json_endpoint \
         "/api/status" \
@@ -415,12 +415,12 @@ qualify_web() {
         --max-time 10 \
         "${https_scheme}://${hostname}/api/version" |
         jq -e \
-            '.dashboardVersion == "1.3.0"' \
+            '.dashboardVersion == "1.3.1"' \
             >/dev/null 2>&1
     then
-        pass "public HTTPS Dashboard reports 1.3.0"
+        pass "public HTTPS Dashboard reports 1.3.1"
     else
-        fail_gate "public HTTPS Dashboard reports 1.3.0"
+        fail_gate "public HTTPS Dashboard reports 1.3.1"
     fi
 
     if sudo -n test -r \

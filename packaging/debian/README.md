@@ -2,7 +2,7 @@
 
 The qualified public package is:
 
-`nvu 1.0.0-2 amd64`
+`nvu 1.0.0-3 amd64`
 
 The recommended binary distribution channel is the signed APT repository:
 

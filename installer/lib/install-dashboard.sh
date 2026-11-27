@@ -218,7 +218,7 @@ install_dashboard_dependencies() {
 install_release() {
     INSTALL_PHASE="release"
 
-    local version="1.3.0"
+    local version="1.3.1"
     local root="/usr/local/lib/nvu/dashboard"
     local releases="$root/releases"
     local destination="$releases/$version"
@@ -328,7 +328,7 @@ build_venv() {
     INSTALL_PHASE="venv"
 
     local root="/usr/local/lib/nvu/dashboard"
-    local release="$root/releases/1.3.0"
+    local release="$root/releases/1.3.1"
     local requirements="$release/requirements.txt"
     local venv="$root/venv"
     local freeze="$root/pip-freeze.install.txt"
@@ -409,12 +409,12 @@ create_current() {
     INSTALL_PHASE="current"
 
     local root="/usr/local/lib/nvu/dashboard"
-    local release="$root/releases/1.3.0"
+    local release="$root/releases/1.3.1"
     local current="$root/current"
     local temporary="$root/.current.install"
 
     [[ -d "$release" ]] || {
-        installer_fail "Installed release 1.3.0 is missing."
+        installer_fail "Installed release 1.3.1 is missing."
         return 1
     }
 
@@ -425,7 +425,7 @@ create_current() {
 
     rm -f "$temporary"
 
-    ln -s "releases/1.3.0" "$temporary" || {
+    ln -s "releases/1.3.1" "$temporary" || {
         installer_fail "Could not create temporary current symlink."
         return 1
     }
@@ -436,12 +436,12 @@ create_current() {
         return 1
     }
 
-    [[ "$(readlink "$current")" == "releases/1.3.0" ]] || {
+    [[ "$(readlink "$current")" == "releases/1.3.1" ]] || {
         installer_fail "current symlink verification failed."
         return 1
     }
 
-    echo "PASS: current -> releases/1.3.0"
+    echo "PASS: current -> releases/1.3.1"
 }
 
 install_systemd() {
@@ -537,7 +537,7 @@ qualify_local() {
     }
 
     printf '%s\n' "$response" |
-        jq -e             '.dashboardVersion == "1.3.0" and .ticker == "NVU"'             >/dev/null || {
+        jq -e             '.dashboardVersion == "1.3.1" and .ticker == "NVU"'             >/dev/null || {
                 installer_fail "Dashboard version qualification failed."
                 return 1
             }
@@ -600,11 +600,11 @@ create_checkpoint() {
     INSTALL_PHASE="checkpoint"
 
     local root="/usr/local/lib/nvu/dashboard"
-    local release="$root/releases/1.3.0"
+    local release="$root/releases/1.3.1"
     local current="$root/current"
     local unit="/etc/systemd/system/nvu-dashboard.service"
     local checkpoint_root="$root/checkpoints"
-    local checkpoint="$checkpoint_root/install-1.3.0"
+    local checkpoint="$checkpoint_root/install-1.3.1"
     local socket="/run/nvu-dashboard/nvu-dashboard.sock"
 
     [[ -d "$release" ]] || {
@@ -617,7 +617,7 @@ create_checkpoint() {
         return 1
     }
 
-    [[ "$(readlink "$current")" == "releases/1.3.0" ]] || {
+    [[ "$(readlink "$current")" == "releases/1.3.1" ]] || {
         installer_fail "Cannot checkpoint: current target is unexpected."
         return 1
     }
@@ -667,7 +667,7 @@ create_checkpoint() {
         echo "  $INSTALLER_VERSION"
         echo
         echo "Dashboard:"
-        echo "  1.3.0"
+        echo "  1.3.1"
         echo
         echo "Current:"
         echo "  $(readlink "$current")"
@@ -717,7 +717,7 @@ create_checkpoint() {
 rollback_installation() {
     local rollback_failed=0
     local root="/usr/local/lib/nvu/dashboard"
-    local release="$root/releases/1.3.0"
+    local release="$root/releases/1.3.1"
     local venv="$root/venv"
     local current="$root/current"
     local unit="/etc/systemd/system/nvu-dashboard.service"
@@ -740,7 +740,7 @@ rollback_installation() {
 
     if [[ "$CURRENT_CREATED" -eq 1 ]]; then
         if [[ -L "$current" &&
-              "$(readlink "$current")" == "releases/1.3.0" ]]
+              "$(readlink "$current")" == "releases/1.3.1" ]]
         then
             rm -f "$current" || rollback_failed=1
         else
@@ -873,7 +873,7 @@ install_main() {
     echo "============================================================"
     echo
     echo "Release:"
-    echo "  1.3.0"
+    echo "  1.3.1"
     echo
     echo "Backend:"
     echo "  unix"

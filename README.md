@@ -9,8 +9,8 @@ Run a complete Nouveau-Vision Unit node, wallet, and web Dashboard on Ubuntu usi
 | Component | Version |
 |---|---:|
 | NVUN | 1.0.0 |
-| NVU Dashboard | 1.3.0 |
-| NVU Debian package | 1.0.0-2 |
+| NVU Dashboard | 1.3.1 |
+| NVU Debian package | 1.0.0-3 |
 | NVU repository bootstrap | 1.0.0-1 |
 | Architecture | amd64 |
 | Qualified platform | Ubuntu 26.04 LTS |
@@ -107,7 +107,7 @@ A complete native installation includes:
 - Nouveau-Vision Unit full node
 - unnamed default wallet
 - private-key-enabled wallet
-- **NVU Dashboard 1.3.0**
+- **NVU Dashboard 1.3.1**
 - production Dashboard runtime
 - Unix-socket backend
 - Apache HTTP/HTTPS frontend
@@ -200,14 +200,14 @@ The repository uses a package-managed keyring with repository-specific `Signed-B
 
 ```text
 Package:      nvu
-Version:      1.0.0-2
+Version:      1.0.0-3
 Architecture: amd64
 ```
 
 SHA-256:
 
 ```text
-4404e74e76d7f5fee54b72786e4d8a3459eb3e67c6cc39a4f4ca4d3cb05981ab
+49f4591cc52c5dff95afcc53e2cec1fdd5bb8e8e5a44ea9580a769a7a4ce6c1c
 ```
 
 ### Repository Bootstrap

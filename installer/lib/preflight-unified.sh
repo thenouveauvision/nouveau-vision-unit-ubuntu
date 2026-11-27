@@ -82,7 +82,7 @@ NVUN_DATADIR="/var/lib/nvu/node"
 NVUN_UNIT_FILE="/etc/systemd/system/nvun.service"
 NVUN_UNIT="nvun.service"
 
-DASHBOARD_VERSION="1.3.0"
+DASHBOARD_VERSION="1.3.1"
 DASHBOARD_ROOT="/usr/local/lib/nvu/dashboard"
 DASHBOARD_RELEASES="$DASHBOARD_ROOT/releases"
 DASHBOARD_RELEASE="$DASHBOARD_RELEASES/$DASHBOARD_VERSION"
@@ -977,12 +977,12 @@ check_dashboard_installation() {
     if [[ -n "$version_json" ]] &&
        printf '%s\n' "$version_json" |
        jq -e \
-          '.dashboardVersion == "1.3.0"
+          '.dashboardVersion == "1.3.1"
            and .ok == true
            and .ticker == "NVU"' \
           >/dev/null 2>&1
     then
-        pass "Dashboard version API reports 1.3.0"
+        pass "Dashboard version API reports 1.3.1"
     else
         review "Dashboard version API qualification failed"
     fi
@@ -1304,7 +1304,7 @@ check_web_installation() {
     if [[ -n "$version_json" ]] &&
        printf '%s\n' "$version_json" |
        jq -e \
-          '.dashboardVersion == "1.3.0"
+          '.dashboardVersion == "1.3.1"
            and .ok == true
            and .ticker == "NVU"' \
           >/dev/null 2>&1

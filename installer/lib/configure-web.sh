@@ -139,7 +139,7 @@ require_unix_dashboard() {
         --unix-socket "$SOCKET" \
         "${local_origin}/api/version" |
         jq -e \
-            '.dashboardVersion == "1.3.0"
+            '.dashboardVersion == "1.3.1"
              and .ticker == "NVU"' \
             >/dev/null || {
                 web_fail \
@@ -528,7 +528,7 @@ configure_fqdn() {
         --resolve "${FQDN}:80:127.0.0.1" \
         "${http_origin}/api/version" |
         jq -e \
-            '.dashboardVersion == "1.3.0"
+            '.dashboardVersion == "1.3.1"
              and .ticker == "NVU"' \
             >/dev/null || {
                 web_fail \
@@ -606,7 +606,7 @@ qualify_web() {
         --resolve "${FQDN}:443:127.0.0.1" \
         "${https_origin}/api/version" |
         jq -e \
-            '.dashboardVersion == "1.3.0"
+            '.dashboardVersion == "1.3.1"
              and .ticker == "NVU"' \
             >/dev/null || {
                 web_fail "Public HTTPS version qualification failed." 1
