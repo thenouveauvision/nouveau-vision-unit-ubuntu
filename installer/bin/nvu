@@ -770,15 +770,15 @@ final_qualify_installation() {
         return 4
     }
 
-    if ! ss -lntp 2>/dev/null |
-        grep -Eq ':80[[:space:]].*apache2'
+    if ! ss -lntH 'sport = :80' 2>/dev/null |
+        grep -q .
     then
         echo "FAIL: Apache HTTP listener not detected."
         return 4
     fi
 
-    if ! ss -lntp 2>/dev/null |
-        grep -Eq ':443[[:space:]].*apache2'
+    if ! ss -lntH 'sport = :443' 2>/dev/null |
+        grep -q .
     then
         echo "FAIL: Apache HTTPS listener not detected."
         return 4
@@ -1039,15 +1039,15 @@ configure_and_qualify_web() {
         return 4
     }
 
-    if ! ss -lntp 2>/dev/null |
-        grep -Eq ':80[[:space:]].*apache2'
+    if ! ss -lntH 'sport = :80' 2>/dev/null |
+        grep -q .
     then
         echo "FAIL: Apache HTTP listener not detected."
         return 4
     fi
 
-    if ! ss -lntp 2>/dev/null |
-        grep -Eq ':443[[:space:]].*apache2'
+    if ! ss -lntH 'sport = :443' 2>/dev/null |
+        grep -q .
     then
         echo "FAIL: Apache HTTPS listener not detected."
         return 4

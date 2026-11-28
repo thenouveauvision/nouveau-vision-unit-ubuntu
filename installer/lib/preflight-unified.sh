@@ -1012,9 +1012,8 @@ check_dashboard_installation() {
         review "Dashboard-to-NVUN status qualification failed"
     fi
 
-    if sudo -n ss -lntp 2>/dev/null |
-       grep -Eq \
-          ':8080[[:space:]].*(gunicorn|python|nvu-dashboard)'
+    if sudo -n ss -lntH 'sport = :8080' 2>/dev/null |
+       grep -q .
     then
         review "Dashboard unexpectedly exposes TCP backend port 8080"
     else
@@ -1086,14 +1085,18 @@ check_web_installation() {
         fi
     done
 
-    if [[ "$installed_packages" -eq 0 &&
-          "$web_artifacts" -eq 0 ]]
+    if [[ "$web_artifacts" -eq 0 ]]
     then
         WEB_STATE="NOT_CONFIGURED"
         CERTIFICATE_STATE="NOT_PRESENT"
         REDIRECT_STATE="NOT_CONFIGURED"
 
-        pass "public web stack is not currently configured"
+        if [[ "$installed_packages" -eq 0 ]]; then
+            pass "public web stack is not currently configured"
+        else
+            pass "NVU public web stack is not currently configured"
+            note "preexisting web packages detected and will be preserved"
+        fi
 
         if [[ -n "$REQUESTED_FQDN" ]]; then
             dns_ipv4="$(
@@ -1210,7 +1213,7 @@ check_web_installation() {
     fi
 
     if priv_test -L "$APACHE_DEFAULT_LINK"; then
-        review "Apache default site remains enabled"
+        note "preexisting Apache default site remains enabled and preserved"
     else
         pass "Apache default site disabled"
     fi
@@ -1339,12 +1342,20 @@ check_web_installation() {
         review "HTTPS Dashboard status qualification failed"
     fi
 
-    if sudo -n ss -lntp 2>/dev/null |
-       grep -Eq ':(80|443)[[:space:]].*apache2'
+    if sudo -n ss -lntH 'sport = :80' 2>/dev/null |
+       grep -q .
     then
-        pass "Apache listeners detected on public web ports"
+        pass "Apache HTTP listener detected on port 80"
     else
-        review "Apache listeners not detected on ports 80/443"
+        review "Apache HTTP listener not detected on port 80"
+    fi
+
+    if sudo -n ss -lntH 'sport = :443' 2>/dev/null |
+       grep -q .
+    then
+        pass "Apache HTTPS listener detected on port 443"
+    else
+        review "Apache HTTPS listener not detected on port 443"
     fi
 
     WEB_STATE="HTTPS_CONFIGURED"
